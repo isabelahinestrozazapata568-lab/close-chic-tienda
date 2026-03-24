@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Catálogo</title>
+</head>
+<body>
+    <h1>Test del Catálogo</h1>
+    <div id="catalogGrid">Cargando...</div>
+
+    <script>
+        const catalogImages = [
+            'bermuda.png',
+            'body gancho-dynamic.png',
+            'body-Busocuellotortuga-dinamy.png',
+            'body-leopardo-adwnm.png',
+            'bodycuellov-dyynamic.png',
+            'buso.png',
+            'cello-dynamicenuoufit.png',
+            'corset-adwnm.png',
+            'croptop-animalprint.png',
+            'croptop-corto-dynamic.png',
+            'croptop-dinamyc.png',
+            'croptop-doblecierre-dinamyc.png',
+            'croptopbuso-dynamic.png',
+            'enterizo-dinamyc.png',
+            'pantalon-cello-dama.png',
+            'pantalon-olgado-cello.png',
+            'short-cello.png',
+            'short-sese.png',
+            'skinnyjean-dama-cello.png'
+        ];
+
+        function slugToProductName(filename) {
+            const base = filename.replace(/\.[^.]+$/, '');
+            const normalized = base.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+            return normalized.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+        }
+
+        function renderCatalogFromImages() {
+            const grid = document.getElementById('catalogGrid');
+            if (!grid) return;
+
+            const cards = catalogImages.map(imageFile => {
+                const productName = slugToProductName(imageFile);
+                return `<div style="border: 1px solid #ccc; margin: 10px; padding: 10px;">
+                    <img src="./Imagenes/${imageFile}" alt="${productName}" style="width: 100px; height: 100px;">
+                    <h4>${productName}</h4>
+                </div>`;
+            }).join('');
+
+            grid.innerHTML = cards;
+        }
+
+        // Ejecutar cuando se carga la página
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCatalogFromImages();
+        });
+    </script>
+</body>
+</html>

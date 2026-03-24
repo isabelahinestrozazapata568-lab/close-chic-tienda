@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Close Chic - Boutique Premium</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --negro: #1A1A1A;
+            --blanco: #F5F5F5;
+            --rosa-palo: #D8A7B1;
+            --dorado: #C9A86A;
+            --gris: #CCCCCC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--blanco);
+            color: var(--negro);
+            line-height: 1.6;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-sans { font-family: 'Poppins', sans-serif; }
+
+        /* Logo personalizado */
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--negro);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .logo .highlight {
+            color: var(--dorado);
+            font-style: italic;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--blanco);
+            border-bottom: 1px solid var(--gris);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--negro);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--dorado);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--dorado);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--negro);
+            color: var(--blanco);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dorado);
+            color: var(--negro);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--negro);
+            border: 1px solid var(--negro);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--negro);
+            color: var(--blanco);
+        }
+
+        .btn-accent {
+            background-color: var(--rosa-palo);
+            color: var(--blanco);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--dorado);
+            color: var(--negro);
+        }
+
+        /* Banner principal */
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(245, 245, 245, 0.9) 0%, rgba(216, 167, 177, 0.1) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            padding: 0 2rem;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--negro);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--negro);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: var(--blanco);
+            border: 1px solid var(--gris);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(26, 26, 26, 0.1);
+            border-color: var(--dorado);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--negro);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--rosa-palo);
+            margin-bottom: 1rem;
+        }
+
+        .product-price del {
+            color: var(--gris);
+            font-weight: 400;
+            font-size: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--negro);
+            color: var(--blanco);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--blanco);
+        }
+
+        .footer-logo .highlight {
+            color: var(--dorado);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: var(--blanco);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--dorado);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--gris);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--dorado);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--gris);
+            padding-top: 2rem;
+            font-size: 0.8rem;
+            color: var(--gris);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">Close<span class="highlight">Chic</span></a>
+            <div class="nav-links">
+                <a href="#productos">Colección</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#contacto">Contacto</a>
+                <button class="btn btn-secondary" onclick="toggleCart()">
+                    <span>Carrito</span>
+                    <span id="cart-badge" style="background: var(--rosa-palo); color: white; padding: 0.2rem 0.5rem; border-radius: 50%; font-size: 0.8rem; margin-left: 0.5rem;">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Banner Principal -->
+    <section class="hero">
+        <div class="hero-content fade-in-up">
+            <h1 class="hero-title">Elegancia<br><span style="color: var(--rosa-palo);">Minimalista</span></h1>
+            <p class="hero-subtitle">Descubre piezas únicas que definen tu estilo. Calidad premium, diseño atemporal.</p>
+            <a href="#productos" class="btn btn-primary">Explorar Colección</a>
+        </div>
+    </section>
+
+    <!-- Sección de Productos -->
+    <section id="productos" style="background-color: var(--blanco); padding: 5rem 0;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--negro); margin-bottom: 1rem;">Colección Premium</h2>
+                <p style="color: var(--negro); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Piezas seleccionadas con cuidado, diseñadas para mujeres que valoran la calidad y la elegancia.</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- Producto 1 -->
+                <div class="product-card">
+                    <img src="./Imagenes/croptop-dinamyc.png" alt="Crop Top Elegante" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Crop Top Minimal</h3>
+                        <div class="product-price">
+                            <del>$89.900</del>
+                            $69.900 COP
+                        </div>
+                        <button class="btn btn-accent" onclick="openProductModal('Crop Top Minimal', 69900, './Imagenes/croptop-dinamyc.png')">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card">
+                    <img src="./Imagenes/skinnyjean-dama-cello.png" alt="Jeans Premium" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Jeans Skinny Premium</h3>
+                        <div class="product-price">
+                            <del>$149.900</del>
+                            $119.900 COP
+                        </div>
+                        <button class="btn btn-accent" onclick="openProductModal('Jeans Skinny Premium', 119900, './Imagenes/skinnyjean-dama-cello.png')">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card">
+                    <img src="./Imagenes/short-cello.png" alt="Shorts Denim" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Shorts Denim Chic</h3>
+                        <div class="product-price">
+                            <del>$99.900</del>
+                            $79.900 COP
+                        </div>
+                        <button class="btn btn-accent" onclick="openProductModal('Shorts Denim Chic', 79900, './Imagenes/short-cello.png')">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="product-card">
+                    <img src="./Imagenes/enterizo-dinamyc.png" alt="Enterizo Elegante" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Enterizo Moderno</h3>
+                        <div class="product-price">
+                            <del>$199.900</del>
+                            $159.900 COP
+                        </div>
+                        <button class="btn btn-accent" onclick="openProductModal('Enterizo Moderno', 159900, './Imagenes/enterizo-dinamyc.png')">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 5 -->
+                <div class="product-card">
+                    <img src="./Imagenes/corset-adwnm.png" alt="Corset Premium" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Corset Atemporal</h3>
+                        <div class="product-price">
+                            <del>$129.900</del>
+                            $99.900 COP
+                        </div>
+                        <button class="btn btn-accent" onclick="openProductModal('Corset Atemporal', 99900, './Imagenes/corset-adwnm.png')">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 6 -->
+                <div class="product-card">
+                    <img src="./Imagenes/buso.png" alt="Buso Oversize" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Buso Oversize Chic</h3>
+                        <div class="product-price">
+                            <del>$139.900</del>
+                            $109.900 COP
+                        </div>
+                        <button class="btn btn-accent" onclick="openProductModal('Buso Oversize Chic', 109900, './Imagenes/buso.png')">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Sobre Nosotros -->
+    <section id="nosotros" style="background-color: var(--negro); color: var(--blanco); padding: 5rem 0;">
+        <div style="max-width: 800px; margin: 0 auto; padding: 0 2rem; text-align: center;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; margin-bottom: 2rem; color: var(--blanco);">Sobre <span style="color: var(--dorado);">Close Chic</span></h2>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--gris); margin-bottom: 2rem;">
+                Somos una boutique premium dedicada a mujeres que buscan piezas únicas y atemporales.
+                Cada prenda es seleccionada con cuidado, combinando diseño minimalista con calidad excepcional.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div>
+                    <div style="font-size: 2rem; color: var(--dorado); margin-bottom: 1rem;">✨</div>
+                    <h3 style="font-weight: 600; margin-bottom: 0.5rem;">Calidad Premium</h3>
+                    <p style="color: var(--gris); font-size: 0.9rem;">Materiales de primera calidad y confección impecable.</p>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; color: var(--dorado); margin-bottom: 1rem;">🎨</div>
+                    <h3 style="font-weight: 600; margin-bottom: 0.5rem;">Diseño Minimalista</h3>
+                    <p style="color: var(--gris); font-size: 0.9rem;">Estilo atemporal que nunca pasa de moda.</p>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; color: var(--dorado); margin-bottom: 1rem;">💎</div>
+                    <h3 style="font-weight: 600; margin-bottom: 0.5rem;">Atención Personalizada</h3>
+                    <p style="color: var(--gris); font-size: 0.9rem;">Servicio exclusivo para cada cliente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" style="background-color: var(--blanco); padding: 5rem 0;">
+        <div style="max-width: 600px; margin: 0 auto; padding: 0 2rem; text-align: center;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--negro); margin-bottom: 2rem;">Contáctanos</h2>
+            <p style="color: var(--negro); font-size: 1.1rem; margin-bottom: 3rem;">
+                ¿Tienes preguntas sobre nuestros productos o quieres asesoría personalizada?
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 400px; margin: 0 auto;">
+                <a href="https://wa.me/573000000000?text=Hola,%20quisiera%20información%20sobre%20Close%20Chic" class="btn btn-primary" style="background-color: var(--rosa-palo); border: none;">
+                    💬 WhatsApp
+                </a>
+                <a href="mailto:info@closechic.com" class="btn btn-secondary">
+                    ✉️ Correo Electrónico
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Close<span class="highlight">Chic</span></div>
+            <div class="social-links">
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="Pinterest">📌</a>
+                <a href="#" title="TikTok">🎵</a>
+            </div>
+            <div class="footer-links">
+                <a href="#productos">Colección</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#contacto">Contacto</a>
+                <a href="#">Tallas</a>
+                <a href="#">Envíos</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Close Chic. Todos los derechos reservados. | Medellín, Colombia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal del Carrito -->
+    <div id="cartModal" class="hidden fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col" style="background-color: var(--blanco); border-left: 1px solid var(--gris);">
+        <div style="padding: 1.5rem; border-bottom: 1px solid var(--gris);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--negro);">Tu Carrito</h2>
+                <button onclick="toggleCart()" style="font-size: 1.5rem; color: var(--negro); background: none; border: none; cursor: pointer;">&times;</button>
+            </div>
+        </div>
+        <div id="cartBody" style="flex: 1; overflow-y: auto; padding: 1.5rem;">
+            <p style="text-align: center; color: var(--gris); padding: 2rem 0;">Tu carrito está vacío</p>
+        </div>
+        <div style="border-top: 1px solid var(--gris); padding: 1.5rem; background-color: var(--blanco);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <span style="font-weight: 600; color: var(--negro);">Total:</span>
+                <span id="cartTotal" style="font-size: 1.5rem; font-weight: 700; color: var(--rosa-palo);">$0 COP</span>
+            </div>
+            <button onclick="checkout()" class="btn btn-primary" style="width: 100%; margin-bottom: 0.5rem;">Proceder al Pago</button>
+            <button onclick="toggleCart()" class="btn btn-secondary" style="width: 100%;">Continuar Comprando</button>
+        </div>
+    </div>
+
+    <!-- Modal del Producto -->
+    <div id="productModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" style="background-color: rgba(26, 26, 26, 0.8);">
+        <div style="background-color: var(--blanco); border-radius: 0; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto;">
+            <div style="padding: 1.5rem; border-bottom: 1px solid var(--gris); display: flex; justify-content: space-between; align-items: center;">
+                <h2 id="productModalName" style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--negro);">Producto</h2>
+                <button onclick="closeProductModal()" style="font-size: 1.5rem; color: var(--negro); background: none; border: none; cursor: pointer;">&times;</button>
+            </div>
+
+            <div style="padding: 1.5rem;">
+                <img id="productModalImage" src="" alt="Producto" style="width: 100%; height: 300px; object-fit: cover; margin-bottom: 1.5rem;">
+
+                <div style="margin-bottom: 1.5rem;">
+                    <p id="productModalPrice" style="font-size: 1.8rem; font-weight: 700; color: var(--rosa-palo); margin-bottom: 1rem;">$0 COP</p>
+                </div>
+
+                <!-- Selección de Colores -->
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="font-weight: 600; color: var(--negro); margin-bottom: 0.5rem;">Selecciona un Color</h4>
+                    <div id="colorOptions" style="display: flex; gap: 0.5rem;"></div>
+                </div>
+
+                <!-- Selección de Tallas -->
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="font-weight: 600; color: var(--negro); margin-bottom: 0.5rem;">Selecciona una Talla</h4>
+                    <div id="sizeOptions" style="display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
+                </div>
+
+                <!-- Cantidad -->
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="font-weight: 600; color: var(--negro); margin-bottom: 0.5rem;">Cantidad</h4>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <button onclick="document.getElementById('quantity').value = Math.max(1, parseInt(document.getElementById('quantity').value) - 1)" class="btn btn-secondary" style="padding: 0.5rem 1rem;">-</button>
+                        <input id="quantity" type="number" value="1" min="1" style="border: 1px solid var(--gris); padding: 0.5rem; width: 60px; text-align: center;">
+                        <button onclick="document.getElementById('quantity').value = parseInt(document.getElementById('quantity').value) + 1" class="btn btn-secondary" style="padding: 0.5rem 1rem;">+</button>
+                    </div>
+                </div>
+
+                <input type="hidden" id="modalPrice" value="0">
+
+                <button onclick="addToCart()" class="btn btn-accent" style="width: 100%;">Agregar al Carrito</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cartItems = [];
+        let selectedColor = null;
+        let selectedSize = null;
+
+        function toggleCart() {
+            const cartModal = document.getElementById('cartModal');
+            cartModal.classList.toggle('hidden');
+        }
+
+        function openProductModal(productName, price, image) {
+            const modal = document.getElementById('productModal');
+            document.getElementById('productModalName').innerText = productName;
+            document.getElementById('productModalPrice').innerText = `$${price.toLocaleString('es-CO')} COP`;
+            document.getElementById('productModalImage').src = image;
+            document.getElementById('modalPrice').value = price;
+            modal.classList.remove('hidden');
+            selectedColor = null;
+            selectedSize = null;
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        function selectColor(color, element) {
+            document.querySelectorAll('.color-option').forEach(el => el.classList.remove('ring-2', 'ring-black'));
+            element.classList.add('ring-2', 'ring-black');
+            selectedColor = color;
+        }
+
+        function selectSize(size, element) {
+            document.querySelectorAll('.size-option').forEach(el => el.classList.remove('bg-black', 'text-white'));
+            element.classList.add('bg-black', 'text-white');
+            selectedSize = size;
+        }
+
+        function addToCart() {
+            const productName = document.getElementById('productModalName').innerText;
+            const price = parseInt(document.getElementById('modalPrice').value);
+            const image = document.getElementById('productModalImage').src;
+            const quantity = parseInt(document.getElementById('quantity').value) || 1;
+
+            if (!selectedColor || !selectedSize) {
+                alert('Por favor selecciona color y talla');
+                return;
+            }
+
+            const cartItem = {
+                id: Date.now(),
+                name: productName,
+                color: selectedColor,
+                size: selectedSize,
+                price: price,
+                quantity: quantity,
+                image: image,
+                total: price * quantity
+            };
+
+            cartItems.push(cartItem);
+            updateCartBadge();
+            closeProductModal();
+            showNotification('Producto agregado al carrito ✓');
+        }
+
+        function removeFromCart(itemId) {
+            cartItems = cartItems.filter(item => item.id !== itemId);
+            updateCartBadge();
+            renderCart();
+        }
+
+        function updateQuantity(itemId, newQuantity) {
+            const item = cartItems.find(item => item.id === itemId);
+            if (item) {
+                item.quantity = Math.max(1, newQuantity);
+                item.total = item.price * item.quantity;
+                renderCart();
+                updateCartBadge();
+            }
+        }
+
+        function updateCartBadge() {
+            const badge = document.getElementById('cart-badge');
+            const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+            badge.innerText = totalItems;
+            badge.classList.remove('scale-100');
+            badge.classList.add('scale-125');
+            setTimeout(() => {
+                badge.classList.remove('scale-125');
+                badge.classList.add('scale-100');
+            }, 200);
+        }
+
+        function renderCart() {
+            const cartBody = document.getElementById('cartBody');
+            const cartTotal = document.getElementById('cartTotal');
+
+            if (cartItems.length === 0) {
+                cartBody.innerHTML = '<p style="text-align: center; color: var(--gris); padding: 2rem 0;">Tu carrito está vacío</p>';
+                cartTotal.innerText = '$0 COP';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cartItems.forEach(item => {
+                html += `
+                    <div style="display: flex; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--gris); margin-bottom: 1rem;">
+                        <img src="${item.image}" alt="${item.name}" style="width: 4rem; height: 5rem; object-fit: cover; border-radius: 0;">
+                        <div style="flex: 1;">
+                            <h5 style="font-weight: 600; color: var(--negro); font-size: 0.9rem; margin-bottom: 0.25rem;">${item.name}</h5>
+                            <p style="color: var(--gris); font-size: 0.8rem; margin-bottom: 0.25rem;">Color: ${item.color} | Talla: ${item.size}</p>
+                            <p style="color: var(--rosa-palo); font-weight: 600; font-size: 0.9rem;">$${item.price.toLocaleString('es-CO')}</p>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                                <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})" style="padding: 0.25rem 0.5rem; background: var(--gris); color: white; border: none; cursor: pointer;">-</button>
+                                <span style="font-size: 0.8rem;">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})" style="padding: 0.25rem 0.5rem; background: var(--gris); color: white; border: none; cursor: pointer;">+</button>
+                                <button onclick="removeFromCart(${item.id})" style="margin-left: auto; color: var(--rosa-palo); font-size: 0.8rem; background: none; border: none; cursor: pointer;">Eliminar</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                total += item.total;
+            });
+
+            cartBody.innerHTML = html;
+            cartTotal.innerText = `$${total.toLocaleString('es-CO')} COP`;
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 5rem;
+                right: 2rem;
+                background: var(--dorado);
+                color: var(--negro);
+                padding: 1rem 1.5rem;
+                border-radius: 0;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                font-weight: 600;
+                animation: fadeInUp 0.3s ease-out;
+            `;
+            notification.innerText = message;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        function checkout() {
+            if (cartItems.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            const total = cartItems.reduce((sum, item) => sum + item.total, 0);
+            const message = `Quiero hacer una compra por $${total.toLocaleString('es-CO')}. Productos: ${cartItems.map(item => `${item.name} (${item.quantity}x)`).join(', ')}`;
+            window.location.href = `https://wa.me/573000000000?text=${encodeURIComponent(message)}`;
+        }
+
+        // Función para generar opciones de color en el modal
+        function setupColorOptions(colors) {
+            const colorContainer = document.getElementById('colorOptions');
+            colorContainer.innerHTML = colors.map(color => `
+                <button class="color-option" style="width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--gris); cursor: pointer; background-color: ${color.hex}; transition: all 0.2s;" onclick="selectColor('${color.name}', this)" title="${color.name}"></button>
+            `).join('');
+        }
+
+        function setupSizeOptions(sizes) {
+            const sizeContainer = document.getElementById('sizeOptions');
+            sizeContainer.innerHTML = sizes.map(size => `
+                <button class="size-option" style="padding: 0.5rem 1rem; border: 1px solid var(--gris); background: transparent; color: var(--negro); cursor: pointer; transition: all 0.2s;" onclick="selectSize('${size}', this)">${size}</button>
+            `).join('');
+        }
+
+        // Datos de colores y tallas para cada producto
+        const productData = {
+            'Crop Top Minimal': {
+                colors: [
+                    { name: 'Negro', hex: '#1A1A1A' },
+                    { name: 'Blanco', hex: '#F5F5F5' },
+                    { name: 'Rosa', hex: '#D8A7B1' },
+                    { name: 'Dorado', hex: '#C9A86A' }
+                ],
+                sizes: ['XS', 'S', 'M', 'L', 'XL']
+            },
+            'Jeans Skinny Premium': {
+                colors: [
+                    { name: 'Azul Oscuro', hex: '#1E3A8A' },
+                    { name: 'Azul Claro', hex: '#3B82F6' },
+                    { name: 'Negro', hex: '#1A1A1A' }
+                ],
+                sizes: ['24', '26', '28', '30', '32', '34']
+            },
+            'Shorts Denim Chic': {
+                colors: [
+                    { name: 'Azul', hex: '#1D4ED8' },
+                    { name: 'Gris', hex: '#CCCCCC' },
+                    { name: 'Negro', hex: '#1A1A1A' }
+                ],
+                sizes: ['XS', 'S', 'M', 'L', 'XL']
+            },
+            'Enterizo Moderno': {
+                colors: [
+                    { name: 'Negro', hex: '#1A1A1A' },
+                    { name: 'Rosa', hex: '#D8A7B1' },
+                    { name: 'Blanco', hex: '#F5F5F5' }
+                ],
+                sizes: ['XS', 'S', 'M', 'L', 'XL']
+            },
+            'Corset Atemporal': {
+                colors: [
+                    { name: 'Negro', hex: '#1A1A1A' },
+                    { name: 'Dorado', hex: '#C9A86A' },
+                    { name: 'Rosa', hex: '#D8A7B1' }
+                ],
+                sizes: ['XS', 'S', 'M', 'L', 'XL']
+            },
+            'Buso Oversize Chic': {
+                colors: [
+                    { name: 'Negro', hex: '#1A1A1A' },
+                    { name: 'Gris', hex: '#CCCCCC' },
+                    { name: 'Rosa', hex: '#D8A7B1' }
+                ],
+                sizes: ['XS', 'S', 'M', 'L', 'XL']
+            }
+        };
+
+        // Modificar openProductModal para incluir colores y tallas
+        function openProductModalEnhanced(productName, price, image) {
+            openProductModal(productName, price, image);
+            const productInfo = productData[productName];
+            if (productInfo) {
+                setupColorOptions(productInfo.colors);
+                setupSizeOptions(productInfo.sizes);
+            }
+        }
+
+        function scrollToProducts() {
+            const catalogElement = document.getElementById('productos');
+            catalogElement.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Cerrar modal cuando se hace clic fuera
+        document.addEventListener('click', function(event) {
+            const productModal = document.getElementById('productModal');
+            const cartModal = document.getElementById('cartModal');
+
+            if (productModal && !productModal.contains(event.target) && event.target.id !== 'openProductModal' && !event.target.closest('button[onclick*="openProductModal"]')) {
+                if (event.target.id === 'productModalOverlay') closeProductModal();
+            }
+        });
+
+        // Prevenir cerrar el carrito al hacer clic dentro
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    </script>
+</body>
+</html></content>
+<parameter name="filePath">c:\Users\Lenovo\OneDrive\Nueva carpeta\proyecto-Close chic\index_new.html
